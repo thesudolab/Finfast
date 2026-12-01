@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>After-tax wealth planner · FY 2026–27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--ink:#1a2433;--mute:#5d6877;--line:#dce2ea;--net:#0b3d91;--drag:#c0392b;--drag-bg:rgba(192,57,43,.16);--inv:#8a94a3;--field:#f7f9fb;--bar:#0a2342;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c121c;--surface:#141d2b;--ink:#e6ebf2;--mute:#97a3b5;--line:#243248;--net:#5b9bff;--drag:#ef7b6b;--drag-bg:rgba(239,123,107,.2);--inv:#7c879a;--field:#1a2536;--bar:#08162b}}
+:root[data-theme="dark"]{--bg:#0c121c;--surface:#141d2b;--ink:#e6ebf2;--mute:#97a3b5;--line:#243248;--net:#5b9bff;--drag:#ef7b6b;--drag-bg:rgba(239,123,107,.2);--inv:#7c879a;--field:#1a2536;--bar:#08162b}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:10px clamp(14px,3vw,32px)}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:36px;height:36px;border-radius:4px;background:#1f5fd1;display:grid;place-items:center;font-weight:700;font-size:18px}
+h1{font-size:16px;margin:0;font-weight:600}
+.brand p{margin:0;font-size:12px;color:#aebbd0}
+h2{font-size:14px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input{font:inherit;color:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;cursor:pointer;font-size:13px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--net);color:#fff;font-weight:600}
+header .seg{background:transparent;border-color:#3a5075}header .seg button{color:#c5d0e0}header .seg button[aria-pressed=true]{background:#1f5fd1;color:#fff}
+.btn{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:4px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--net)}
+header .btn{background:transparent;border-color:#3a5075;color:#e6ecf5}header .btn:hover{background:#15325c}
+.btn.p{background:var(--net);border-color:var(--net);color:#fff;font-weight:600}
+:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:20px;padding:20px clamp(14px,3vw,32px);max-width:1440px;margin:0 auto}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+aside{display:flex;flex-direction:column;gap:16px}
+.panel,.chartbox,.kpi,.wrap{background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 2px rgba(10,35,66,.06)}
+.panel{padding:16px}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin-bottom:12px}
+.row label{font-size:13px;color:var(--mute)}
+.row input[type=number]{width:112px;text-align:right;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:4px 8px;font-weight:600}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--net)}
+.assets{display:grid;grid-template-columns:1fr 70px 70px;gap:6px 8px;align-items:center;font-size:13px}
+.assets span.h{color:var(--mute);font-size:12px}
+.assets input,.panel select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:4px 6px;text-align:right}
+.panel select{text-align:left;margin-bottom:10px}
+.mix{display:flex;height:8px;border-radius:2px;overflow:hidden;margin:12px 0 4px}.mix i{display:block}
+.hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.kpi{padding:12px 14px;border-left:3px solid var(--line)}
+.kpi.main{border-left-color:var(--net)}
+.kpi span{display:block;font-size:12px;color:var(--mute)}
+.kpi b{display:block;font-size:22px;font-weight:700;margin:2px 0}
+.kpi.main b{font-size:28px;color:var(--net)}
+.kpi small{font-size:12px;color:var(--mute)}
+.lede{margin:0 0 14px;color:var(--mute)}
+.chartbox{padding:16px 16px 8px}
+svg{display:block;width:100%;height:auto;touch-action:none}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:0 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#read{min-height:22px;font-size:13px;color:var(--mute)}#read b{color:var(--ink)}
+.cmp{display:grid;gap:10px}
+.cmp div.r{display:grid;grid-template-columns:140px 1fr 96px;gap:10px;align-items:center;font-size:13px}
+.cmp .t{height:10px;background:var(--field);border-radius:2px;overflow:hidden}.cmp .t i{display:block;height:100%}
+.cmp .v{text-align:right;font-weight:600}
+.r2{display:flex;justify-content:space-between;font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:1100px){.two{grid-template-columns:1fr}}
+.out{font-size:24px;font-weight:700;margin:6px 0 10px;color:var(--net)}
+.wrap{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
+.sm{min-width:0}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--field);color:var(--mute);font-weight:600}
+tbody tr:nth-child(even){background:var(--field)}
+th:first-child,td:first-child{text-align:left}
+tr.end td{font-weight:700;border-top:2px solid var(--net)}
+td.d{color:var(--drag)}td.cur{background:var(--net);color:#fff;font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--bar);color:#fff;padding:8px 14px;border-radius:4px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{max-width:1440px;margin:0 auto;padding:0 clamp(14px,3vw,32px) 40px;font-size:12px;color:var(--mute)}
+@media print{header .bar,aside{display:none}main{display:block}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">₹</span><div><h1>Wealth &amp; Tax Planner</h1><p>Financial year 2026–27 · Assessment year 2027–28</p></div></div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Rupee basis"><button id="mNom" aria-pressed="true">Future ₹</button><button id="mReal" aria-pressed="false">Today’s ₹</button></div>
+    <button class="btn" id="pin">Pin scenario</button><button class="btn" id="share">Copy link</button><button class="btn" id="csv">Download CSV</button><button class="btn" id="print">Print</button><button class="btn" id="reset">Reset</button>
+  </div>
+</header>
+<main>
+<aside id="side"></aside>
+<section>
+  <div id="kpis" class="kpis"></div><p class="lede" id="hero"></p>
+  <div class="chartbox"><h2>Corpus growth</h2>
+    <div class="legend"><span><i style="background:var(--net)"></i>After-tax corpus</span><span><i style="background:var(--drag-bg);border:1px solid var(--drag)"></i>Lost to tax</span><span><i style="background:var(--inv)"></i>Money you put in</span></div>
+    <svg id="chart" viewBox="0 0 760 320" role="img" aria-label="Corpus growth over time"></svg>
+    <div id="read">Move across the chart to read any year.</div>
+  </div>
+  <div class="two">
+    <div class="panel"><h2>Same savings, three ways</h2><div class="cmp" id="cmp"></div><h2 style="margin-top:16px">Tax regime check</h2><div id="reg" class="cmp"></div><p class="hint">Bank interest is taxed every year at your slab. PPF is tax-free. Equity is taxed once, at the end.</p></div>
+    <div class="panel goal"><h2>Work backwards from a goal</h2>
+      <div class="row"><label for="goal">Target corpus at the target age (₹ crore)</label><input id="goal" type="number" min="0.1" step="0.25" value="5"></div>
+      <div class="hint" id="goalBasis"></div>
+      <div class="out" id="goalOut"></div>
+      <button class="btn" id="goalApply">Use this monthly savings</button>
+    </div>
+  </div>
+  <div class="two"><div class="panel"><h2>Retirement income</h2><div id="ret"></div></div><div class="panel"><h2>What if returns or savings change?</h2><div style="overflow-x:auto" id="sens"></div></div></div>
+  <div class="wrap"><table><thead><tr><th>Year</th><th>Age</th><th>Monthly savings</th><th>Put in</th><th>Tax paid</th><th>Before-tax corpus</th><th>After-tax corpus</th><th>Lost to tax</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<footer>Planning aid, not tax advice. New regime: ₹4L–₹24L slabs, ₹75k standard deduction, no tax up to ₹12L taxable. Old regime: 5/20/30% slabs, ₹50k standard deduction, no tax up to ₹5L taxable. Equity and long-term debt-fund gains: 12.5% above ₹1.25L; 4% cess on all tax. PPF is capped at ₹1.5L a year; any excess goes to the bank bucket. Check with a chartered accountant before filing.</footer>
+<div id="toast" role="status"></div>
+<script>
+const DEF={age:35,target:60,inflation:6,sip:60000,step:5,income:1500000,sg:5,regime:'new',oldDed:200000,bankType:'savings',debtMode:'arbitrage',harvest:true,mode:'nom',goal:5,lump:0,bonus:0,rret:7,wd:60000,wdAge:85,pin:null,
+ mix:{bank:[40,5],ppf:[10,7.5],eq:[40,12],debt:[10,7]}};
+let S=JSON.parse(JSON.stringify(DEF));
+const $=id=>document.getElementById(id);
+const FIELDS=[['You',[['age','Current age',18,70,1,' yrs'],['target','Target age',25,90,1,' yrs'],['inflation','Inflation',0,10,.5,' %']]],
+['Savings',[['sip','Monthly savings',5000,300000,1000,'₹'],['step','Raise it every year by',0,20,.5,' %'],['bonus','Yearly bonus invested',0,2000000,10000,'₹'],['lump','Existing investments',0,50000000,100000,'₹']]]];
+const TAXF=[['income','Yearly salary',300000,10000000,50000,'₹'],['sg','Salary growth',0,15,.5,' %'],['oldDed','Old-regime deductions (80C, 80D, NPS)',0,350000,10000,'₹']];
+const RETF=[['wd','Monthly income needed (today’s ₹)',5000,500000,5000,'₹'],['wdAge','Income needed until age',60,100,1,' yrs'],['rret','Return during retirement',0,12,.5,' %']];
+const ASSETS=[['bank','Bank / FD','var(--drag)'],['ppf','PPF','#6d8fd6'],['eq','Equity index','var(--net)'],['debt','Debt funds','#9b7fc7']];
+function fld(k,l,mn,mx,st,u){return `<div class="row"><label for="${k}">${l}</label><input id="${k}" type="number" min="${mn}" max="${mx}" step="${st}"><input id="${k}_r" type="range" min="${mn}" max="${mx}" step="${st}" aria-label="${l}"></div>`}
+function build(){
+ let h='';
+ FIELDS.forEach(([g,f])=>h+=`<div class="panel"><h2>${g}</h2>${f.map(x=>fld(...x)).join('')}</div>`);
+ h+=`<div class="panel"><h2>Where the money goes</h2><div class="assets"><span class="h"></span><span class="h">Share %</span><span class="h">Return %</span>`+
+  ASSETS.map(([k,n])=>`<span>${n}</span><input type="number" min="0" max="100" step="5" id="w_${k}" aria-label="${n} share"><input type="number" min="0" max="20" step=".5" id="r_${k}" aria-label="${n} return">`).join('')+
+  `</div><div class="mix" id="mix"></div><div class="hint" id="mixHint"></div></div>`;
+ h+=`<div class="panel"><h2>Tax</h2><div class="seg" style="margin-bottom:12px"><button id="rgNew">New regime</button><button id="rgOld">Old regime</button></div>${TAXF.map(x=>fld(...x)).join('')}
+ <label class="hint" for="bankType">Bank money is held as</label><select id="bankType"><option value="savings">Savings account (₹10k interest exempt, old regime)</option><option value="fd">Fixed deposit (fully taxed)</option></select>
+ <label class="hint" for="debtMode">Debt funds are taxed as</label><select id="debtMode"><option value="arbitrage">Equity-like (12.5% at exit)</option><option value="slab">Slab rate at exit</option></select>
+ <label class="hint"><input type="checkbox" id="harvest"> Sell and rebuy equity each year to use the ₹1.25L tax-free gain</label></div>`;
+ h+=`<div class="panel"><h2>Retirement income</h2>${RETF.map(x=>fld(...x)).join('')}</div>`;
+ $('side').innerHTML=h;
+ [...FIELDS.flatMap(g=>g[1]),...TAXF,...RETF].forEach(([k])=>{
+  const n=$(k),r=$(k+'_r');
+  const set=v=>{v=parseFloat(v);if(isNaN(v))return;S[k]=v;n.value=v;r.value=v;render()};
+  n.addEventListener('input',()=>{const v=parseFloat(n.value);if(!isNaN(v)){S[k]=v;r.value=v;render()}});
+  r.addEventListener('input',()=>set(r.value));
+ });
+ ASSETS.forEach(([k])=>{$('w_'+k).addEventListener('input',e=>{S.mix[k][0]=Math.max(0,+e.target.value||0);render()});$('r_'+k).addEventListener('input',e=>{S.mix[k][1]=+e.target.value||0;render()})});
+ $('rgNew').onclick=()=>{S.regime='new';render()};$('rgOld').onclick=()=>{S.regime='old';render()};
+ ['bankType','debtMode'].forEach(k=>$(k).addEventListener('change',e=>{S[k]=e.target.value;render()}));
+ $('harvest').addEventListener('change',e=>{S.harvest=e.target.checked;render()});
+}
+function syncInputs(){
+ [...FIELDS.flatMap(g=>g[1]),...TAXF,...RETF].forEach(([k])=>{if(document.activeElement!==$(k))$(k).value=S[k];$(k+'_r').value=S[k]});
+ ASSETS.forEach(([k])=>{if(document.activeElement!==$('w_'+k))$('w_'+k).value=S.mix[k][0];if(document.activeElement!==$('r_'+k))$('r_'+k).value=S.mix[k][1]});
+ $('bankType').value=S.bankType;$('debtMode').value=S.debtMode;$('harvest').checked=S.harvest;
+ $('rgNew').setAttribute('aria-pressed',S.regime==='new');$('rgOld').setAttribute('aria-pressed',S.regime==='old');
+ $('mNom').setAttribute('aria-pressed',S.mode==='nom');$('mReal').setAttribute('aria-pressed',S.mode==='real');
+ const tot=ASSETS.reduce((a,[k])=>a+S.mix[k][0],0)||1;
+ $('mix').innerHTML=ASSETS.map(([k,,c])=>`<i style="width:${S.mix[k][0]/tot*100}%;background:${c}"></i>`).join('');
+ $('mixHint').textContent=tot===100?'Shares add up to 100%.':`Shares add up to ${tot}%, so they are scaled to 100%.`;
+ document.querySelectorAll('.seg button[id^=rg]').forEach(b=>b.style.cssText='');
+}
+/* ---------- Tax ---------- */
+const NEW=[[4e5,0],[8e5,.05],[12e5,.10],[16e5,.15],[20e5,.20],[24e5,.25],[Infinity,.30]];
+const oldSlabs=age=>[[age>=60?3e5:2.5e5,0],[5e5,.05],[10e5,.20],[Infinity,.30]];
+function slabTax(inc,regime,age){
+ const sl=regime==='new'?NEW:oldSlabs(age);let t=0,lo=0;
+ for(const [hi,r] of sl){if(inc>lo)t+=(Math.min(inc,hi)-lo)*r;lo=hi}
+ if(regime==='new'&&inc<=12e5)t=0;if(regime==='old'&&inc<=5e5)t=0;
+ return t*1.04;
+}
+const extraTax=(base,x,c,age)=>x<=0?0:slabTax(base+x,c.regime,age)-slabTax(base,c.regime,age);
+const netBase=(g,c)=>Math.max(0,c.regime==='new'?g-75000:g-50000-Math.min(c.oldDed,350000));
+/* ---------- Engine ---------- */
+function sim(c){
+ const yrs=Math.max(1,c.target-c.age),A=['bank','ppf','eq','debt'];
+ const tot=A.reduce((a,k)=>a+c.mix[k][0],0)||1,w=A.map(k=>c.mix[k][0]/tot),r=A.map(k=>c.mix[k][1]/1200);
+ let n=w.map(x=>c.lump*x),g=n.slice(),eqB=c.lump*w[2],dB=c.lump*w[3],inv=c.lump,cum=0;
+ const rows=[{yr:0,age:c.age,sip:c.sip,inv:c.lump,tax:0,cum:0,gross:c.lump,net:c.lump,defl:1}];
+ for(let y=1;y<=yrs;y++){
+  const age=c.age+y,sip=c.sip*Math.pow(1+c.step/100,y-1),sal=c.income*Math.pow(1+c.sg/100,y-1),base=netBase(sal,c);
+  let ppfYr=0,bankInt=0;
+  for(let m=0;m<12;m++){
+   const bn=sip+(m===11?c.bonus:0),inn=w.map(x=>bn*x),room=Math.max(0,150000-ppfYr),p=Math.min(inn[1],room);
+   inn[0]+=inn[1]-p;inn[1]=p;ppfYr+=p;
+   for(let i=0;i<4;i++){n[i]+=inn[i];g[i]+=inn[i]}
+   eqB+=inn[2];dB+=inn[3];inv+=bn;
+   for(let i=0;i<4;i++){const a=n[i]*r[i];g[i]+=g[i]*r[i];n[i]+=a;if(i===0)bankInt+=a}
+  }
+  const ex=c.regime==='old'?(age>=60?5e4:1e4):0;
+  let tax=extraTax(base,Math.max(0,bankInt-(c.bankType==='savings'?ex:0)),c,age);
+  n[0]=Math.max(0,n[0]-tax);
+  if(c.harvest&&y<yrs)eqB+=Math.min(Math.max(0,n[2]-eqB),125000);
+  let term=0;
+  if(y===yrs){
+   const eg=Math.max(0,n[2]-eqB),dg=Math.max(0,n[3]-dB);
+   term+=Math.max(0,eg-125000)*.125*1.04;
+   term+=c.debtMode==='arbitrage'?Math.max(0,dg-Math.max(0,125000-eg))*.125*1.04:extraTax(base,dg,c,age);
+  }
+  tax+=term;cum+=tax;
+  rows.push({yr:y,age,sip,inv,tax,cum,gross:g.reduce((a,b)=>a+b,0),net:Math.max(0,n.reduce((a,b)=>a+b,0)-term),defl:Math.pow(1+c.inflation/100,y)});
+ }
+ return rows;
+}
+/* ---------- Formatting ---------- */
+const inr=v=>{const a=Math.abs(v);return a>=1e7?'₹'+(v/1e7).toFixed(2)+' Cr':a>=1e5?'₹'+(v/1e5).toFixed(2)+' L':'₹'+Math.round(v).toLocaleString('en-IN')};
+const V=(x,r)=>S.mode==='real'?x/r.defl:x;
+/* ---------- Render ---------- */
+let rows=[];
+function render(){
+ if(S.target<=S.age)S.target=S.age+1;
+ syncInputs();
+ rows=sim(S);const L=rows[rows.length-1];
+ const net=V(L.net,L),gross=V(L.gross,L),lost=gross-net,pct=gross>0?lost/gross*100:0;
+ const inv=V(L.inv,L),pin=S.pin,pd=pin?net-(S.mode==='real'?pin.real:pin.nom):0;
+ const K=[['After-tax corpus at age '+L.age,inr(net),S.mode==='real'?'In today’s rupees':'In future rupees'],['Total invested',inr(inv),'Existing money, savings and bonus'],['Tax paid',inr(L.cum),pct.toFixed(1)+'% of tax-free growth'],['Wealth multiple',(inv>0?net/inv:0).toFixed(2)+'×','After tax, on money invested']];
+ if(pin)K.push(['Versus pinned scenario',(pd>=0?'+':'−')+inr(Math.abs(pd)),pd>=0?'Ahead of the pin':'Behind the pin']);
+ $('kpis').innerHTML=K.map(([a,b,c],i)=>`<div class="kpi${i===0?' main':''}"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
+ $('hero').textContent=`Tax reduces your corpus by ${inr(lost)} by age ${L.age}. That is the red band between the blue and dashed lines below.`;
+ $('pin').textContent=S.pin?'Unpin scenario':'Pin scenario';
+ drawChart();compare();goal();table();extras(L);
+ $('goalBasis').textContent=S.mode==='real'?'Target is in today’s rupees.':'Target is in future rupees.';
+}
+function drawChart(){
+ const W=760,H=320,pl=58,pr=12,pt=12,pb=28,n=rows.length-1;
+ const gv=rows.map(r=>V(r.gross,r)),nv=rows.map(r=>V(r.net,r)),iv=rows.map(r=>V(r.inv,r));
+ const mx=Math.max(...gv,1),X=i=>pl+i/Math.max(n,1)*(W-pl-pr),Y=v=>pt+(1-v/mx)*(H-pt-pb);
+ const path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+ let s='';
+ for(let t=0;t<=4;t++){const v=mx*t/4,y=Y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--mute)">${inr(v)}</text>`}
+ const step=Math.max(1,Math.ceil(n/6));
+ rows.forEach((r,i)=>{if(i%step===0||i===n)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${r.age}</text>`});
+ s+=`<path d="${path(gv)}L${X(n)} ${Y(nv[n])}${nv.map((v,i)=>'L'+X(n-i).toFixed(1)+' '+Y(nv[n-i]).toFixed(1)).join('')}Z" fill="var(--drag-bg)"/>`;
+ s+=`<path d="${path(gv)}" fill="none" stroke="var(--drag)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+ s+=`<path d="${path(iv)}" fill="none" stroke="var(--inv)" stroke-width="2"/><path d="${path(nv)}" fill="none" stroke="var(--net)" stroke-width="3"/>`;
+ s+=`<g id="hv" style="display:none"><line id="hl" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-width="1"/><circle id="hc" r="5" fill="var(--net)" stroke="var(--surface)" stroke-width="2"/></g>`;
+ const svg=$('chart');svg.innerHTML=s;
+ svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W;
+  const i=Math.min(n,Math.max(0,Math.round((x-pl)/(W-pl-pr)*n))),r=rows[i];
+  $('hv').style.display='';$('hl').setAttribute('x1',X(i));$('hl').setAttribute('x2',X(i));$('hc').setAttribute('cx',X(i));$('hc').setAttribute('cy',Y(nv[i]));
+  $('read').innerHTML=`<b>Age ${r.age}</b> · after tax <b>${inr(nv[i])}</b> · put in ${inr(iv[i])} · lost to tax so far ${inr(gv[i]-nv[i])}`};
+ svg.onpointerleave=()=>{$('hv').style.display='none';$('read').textContent='Move across the chart to read any year.'};
+}
+function compare(){
+ const bank=sim({...S,mix:{...S.mix,bank:[100,S.mix.bank[1]],ppf:[0,0],eq:[0,0],debt:[0,0]}}),L=rows[rows.length-1];
+ const B=bank[bank.length-1],items=[['Your mix',V(L.net,L),'var(--net)'],['All in bank, taxed',V(B.net,B),'var(--drag)'],['Tax-free ceiling',V(L.gross,L),'var(--inv)']];
+ const m=Math.max(...items.map(i=>i[1]),1);
+ $('cmp').innerHTML=items.map(([l,v,c])=>`<div class="r"><span>${l}</span><span class="t"><i style="width:${v/m*100}%;background:${c}"></i></span><span class="v">${inr(v)}</span></div>`).join('');
+}
+function solve(target){
+ let lo=0,hi=5e6;
+ for(let i=0;i<40;i++){const mid=(lo+hi)/2,r=sim({...S,sip:mid}),L=r[r.length-1];(V(L.net,L)<target?lo=mid:hi=mid)}
+ return hi;
+}
+function goal(){
+ const t=(parseFloat($('goal').value)||0)*1e7;if(t<=0){$('goalOut').textContent='Enter a target above zero.';return}
+ const s=solve(t);$('goalOut').textContent=s>=4.99e6?'Out of reach at these returns':inr(Math.round(s/100)*100)+' a month';
+ $('goalOut').dataset.v=Math.round(s/100)*100;
+}
+function table(){
+ $('rows').innerHTML=rows.slice(1).map((r,i,a)=>`<tr class="${i===a.length-1?'end':''}"><td>FY ${2026+r.yr-1}–${String((2026+r.yr)%100).padStart(2,'0')}</td><td>${r.age}</td><td>${inr(r.sip)}</td><td>${inr(V(r.inv,r))}</td><td>${inr(r.tax)}</td><td>${inr(V(r.gross,r))}</td><td>${inr(V(r.net,r))}</td><td class="d">${inr(V(r.gross-r.net,r))}</td></tr>`).join('');
+}
+function retire(c,corpus,L,wd){const yrs=Math.max(0,c.wdAge-c.target),i=c.inflation/100,r=c.rret/1200,w0=wd*L.defl;let b=corpus;
+ for(let y=0;y<yrs;y++){const w=w0*Math.pow(1+i,y);for(let m=0;m<12;m++){b=b*(1+r)-w;if(b<=0)return{age:c.target+y+(m+1)/12,end:0}}}return{age:null,end:b}}
+function extras(L){
+ const o=S.regime==='new'?'old':'new',R=sim({...S,regime:o}),RL=R[R.length-1],a=V(L.net,L),b=V(RL.net,RL),nm={new:'New regime',old:'Old regime'};
+ $('reg').innerHTML=`<div class="r2"><span>${nm[S.regime]} (selected)</span><b>${inr(a)}</b></div><div class="r2"><span>${nm[o]}</span><b>${inr(b)}</b></div><p class="hint">${a===b?'Both regimes give the same result.':nm[a>b?S.regime:o]+' leaves you '+inr(Math.abs(a-b))+' ahead on tax from your investments.'}</p>`;
+ const t=retire(S,L.net,L,S.wd);let lo=0,hi=1e7;for(let k=0;k<40;k++){const m=(lo+hi)/2;retire(S,L.net,L,m).age?hi=m:lo=m}
+ $('ret').innerHTML=S.wdAge<=S.target?'<p class="hint">Choose an end age after the target age.</p>':`<div class="r2"><span>Income needed</span><b>${inr(S.wd)} a month</b></div><div class="r2"><span>Result</span><b>${t.age?'Runs out at age '+t.age.toFixed(1):'Lasts to age '+S.wdAge}</b></div>${t.age?'':`<div class="r2"><span>Left at age ${S.wdAge}</span><b>${inr(V(t.end,{defl:L.defl*Math.pow(1+S.inflation/100,S.wdAge-S.target)}))}</b></div>`}<div class="r2"><span>Highest income that lasts</span><b>${inr(lo)} a month</b></div><p class="hint">In today’s rupees, rising with inflation. Starts at age ${S.target} from your after-tax corpus; withdrawal tax is not modelled.</p>`;
+ const eqs=[8,10,12,14],sts=[0,5,10,15];
+ $('sens').innerHTML=`<table class="sm"><thead><tr><th>Equity return</th>${sts.map(x=>`<th>${x}% step-up</th>`).join('')}</tr></thead><tbody>${eqs.map(e=>`<tr><td>${e}%</td>${sts.map(x=>{const q=sim({...S,step:x,mix:{...S.mix,eq:[S.mix.eq[0],e]}}),z=q[q.length-1];return `<td class="${e===S.mix.eq[1]&&x===S.step?'cur':''}">${inr(V(z.net,z))}</td>`}).join('')}</tr>`).join('')}</tbody></table><p class="hint">After-tax corpus at age ${L.age}. Changes only if you hold equity.</p>`;
+}
+/* ---------- Actions ---------- */
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+$('mNom').onclick=()=>{S.mode='nom';render()};$('mReal').onclick=()=>{S.mode='real';render()};
+$('goal').addEventListener('input',goal);
+$('goalApply').onclick=()=>{const v=+$('goalOut').dataset.v;if(v&&v<4.99e6){S.sip=Math.min(Math.max(v,5000),300000);render();toast('Monthly savings set to '+inr(S.sip))}else toast('That target needs more than ₹50 lakh a month')};
+$('pin').onclick=()=>{if(S.pin){S.pin=null;toast('Pin removed')}else{const L=rows[rows.length-1];S.pin={nom:L.net,real:L.net/L.defl};toast('Scenario pinned. Change inputs to compare.')}render()};
+$('print').onclick=()=>window.print();
+$('reset').onclick=()=>{S=JSON.parse(JSON.stringify(DEF));render();toast('Back to the starting plan')};
+$('share').onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{history.replaceState(null,'','#plan'+code.replace(/=+$/,''))}catch(e){}
+ const u=location.href.split('#')[0]+'#plan'+code.replace(/=+$/,'');
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied'),()=>toast('Copy the address bar to share this plan'))};
+$('csv').onclick=()=>{const h='Year,Age,Monthly savings,Put in,Tax paid,Before-tax corpus,After-tax corpus,Today-rupee after-tax corpus\n';
+ const b=h+rows.slice(1).map(r=>[r.yr,r.age,r.sip,r.inv,r.tax,r.gross,r.net,r.net/r.defl].map(Math.round).join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'text/csv'}));a.download='wealth-plan.csv';a.click();toast('CSV downloaded')};
+build();
+try{const m=location.hash.match(/^#plan(.+)$/);if(m){const p=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(p&&p.mix)S=Object.assign(S,p)}}catch(e){}
+render();
+</script>
+</body>
+</html>
